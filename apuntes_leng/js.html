@@ -4,8 +4,64 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Javascript</title>
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+    <header>
+        <div class="buscador">
+            <input type="text" id="buscador">
+        </div>
+        <a class="home" href="../index.html">Página principal</a>
+    </header>
+    <main>
+        <section class="grid_apartados">
+            <article class="card_apartado item_busqueda">
+                <div class="card_header">
+                    <h3>core-js</h3>
+                </div>
+                <p class="card_desc">Proporciona polyfills (rellenos de código) para características modernas de ECMAScript</p>
+                <p>Permite utilizar funciones y métodos modernos de js en navegadores antiguos o entornos que no los soportan de forma nativa.</p>
+                <p>El objetivo de alguien que la usa es evitar que la aplicación se rompa o falle en dispositivos de usuarios que tienen navegadores antiguos o desactualizados.</p>
+            </article>
+
+            <article class="card_apartado item_busqueda">
+                <div class="card_header">
+                    <h3>Lodash</h3>
+                </div>
+                <p class="card_desc">Facilita y acelera la manipulación de datos</p>
+                <p>Proporciona funciones optimizadas para manejar arrays, objetos, cadenas (strings) y números. Permite filtrar, ordenar, clonar objetos y recorrer colecciones con menos código y mayor legibilidad.</p>
+                <p>Sus métodos se invocan utilizando el símbolo _ como prefijo.</p>
+                <p>El objetivo de alguien que usa esta librería suele ser ahorrar tiempo de desarrollo y evitar errores comunes.</p>
+            </article>
+
+            <article class="card_apartado item_busqueda">
+                <div class="card_header">
+                    <h3>Lit</h3>
+                </div>
+                <p class="card_desc">Biblioteca ligera de código abierto desarrollada por Google que facilita la creación de Web Components nativos, reutilizables y rápidos</p>
+                <p>El objetivo de alguien que la usa es crear componentes de interfaz de usuario reutilizables, rápidos y totalmente independientes del framework que se esté usando en el resto de la aplicación.</p>
+            </article>
+
+            <article class="card_apartado item_busqueda">
+                <div class="card_header">
+                    <h3>MobX</h3>
+                </div>
+                <p class="card_desc">Biblioteca de código abierto orientada a la gestión del estado en aplicaciones de desarrollo web, <strong>especialmente utilizada con React</strong></p>
+                <p>Se basa en el principio de la Programación Reactiva Funcional Transparente (TFRP). Su meta es hacer que la gestión del estado sea simple, escalable y directa.</p>
+                <p>El objetivo de alguien que usa esta biblioteca es sincronizar automáticamente los datos de la aplicación con la interfaz de usuario sin tener que escribir código complejo o repetitivo.</p>
+            </article>
+
+            <article class="card_apartado item_busqueda">
+                <div class="card_header">
+                    <h3>Moments.js</h3>
+                </div>
+                <p class="card_desc">Biblioteca de JavaScript diseñada para analizar, validar, manipular y formatear fechas y horarios de forma sencilla</p>
+                <p>El objetivo de alguien que la usa es ahorrar tiempo y evitar errores complejos al trabajar con fechas y horas.</p>
+            </article>
+        </section>
+    </main>
+    <footer></footer>
     
+    <script src="../app.js"></script>
 </body>
 </html>

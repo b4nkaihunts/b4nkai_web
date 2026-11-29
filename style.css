@@ -65,11 +65,11 @@ a{
     min-height: 100vh;
 }*/
 
-/*vulnerabilidades*/
+/* Buscador y Apartados Principales */
 .buscador{
     display: flex;
     justify-content: center;
-    margin-bottom: 7%;
+    margin-bottom: 1%;
     margin-top: 3%;
 }
 
@@ -84,7 +84,11 @@ a{
     color: var(--color_primario);
 }
 
-.card_vulnerabilidad{
+.grid_apartados{
+    margin: 7%;
+}
+
+.card_apartado{
     margin: 7%;
 }
 
@@ -117,8 +121,6 @@ a{
     margin: 5%;
 }
 
-/*lenguajes*/
-.grid_lenguajes{
+.librerias{
     margin: 7%;
 }
-

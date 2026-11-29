@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conceptos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="buscador">
+            <input type="text" id="buscador">
+        </div>
+        <a class="home" href="index.html">Página principal</a>
+    </header>
+    <main>
+        <section class="grid_apartados">
+            <article class="card_apartado item_busqueda">
+                <div class="card_header">
+                    <h3>Proxy</h3>
+                </div>
+                <p class="card_desc">Un proxy es un servidor intermediario que actúa como puente entre tu dispositivo e internet.</p>
+                <h4>Según su posición en la red:</h4>
+                <h5>Proxy directo</h5>
+                <p>Se sitúa del lado del cliente. Recibe peticiones de usuarios de una red local o de un navegador configurado y sale a internet en su nombre. Ej: Burp Suite.</p>
+                <h5>Proxy inverso</h5>
+                <p>Se coloca del lado del servidor. Recibe todas las peticiones que vienen de internet y las reparte hacia uno o varios servidores internos ocultos. Ej: Cloudflare.</p>
+            </article>
+
+            <article class="card_apartado item_busqueda">
+                <div class="card_header">
+                    <h3>Single Page Application (SPA)</h3>
+                </div>
+                <p class="card_desc">Tipo de aplicación web o sitio que carga una única página HTML inicial en el navegador y, a partir de ese momento, actualiza el contenido de forma dinámica sin necesidad de recargar la página completa cuando el usuario navega o interactúa.</p>
+                <p>El navegador descarga una sola vez el código esencial (HTML, CSS y JavaScript). Cuando el usuario hace clic en un botón, menú o enlace, la aplicación solicita al servidor únicamente los datos necesarios. Por último el navegador reescribe o reemplaza la interfaz.</p>
+            </article>
+
+            <article class="card_apartado item_busqueda">
+                <div class="card_header">
+                    <h3>Google Dorking</h3>
+                </div>
+                <p class="card_desc">Uso de comandos avanzados para filtrar la gigantesca base de datos de Google y extraer información sensible que fue expuesta en Internet.</p>
+                <p>Para entender cómo funciona es necesario entender cómo funciona Google. Google utiliza programas automatizados llamados arañas que recorren Internet de enlace a enlace. Estas arañas ven y guardan todo lo que encuentran a su paso, a menos que los servidores se lo prohíban de forma explícita mediante contraseñas o archivos robots.txt.</p>
+                <p>Si por algún error una persona sube algo que no debería estar público, las arañas lo leen y lo guardan en los servidores de Google de forma permanente.</p>
+                <h4>Lenguaje de Google Dorking</h4>
+                <h5>site:</h5>
+                <p>Limita la búsqueda a un dominio.</p>
+                <h5>inurl:</h5>
+                <p>Obliga a que la palabra aparezca dentro de la dirección web.</p>
+                <h5>intitle:</h5>
+                <p>Busca en el título de la página.</p>
+                <h5>intext:</h5>
+                <p>Obliga a que la palabra aparezca dentro del cuerpo.</p>
+                <h5>ext: o filetype:</h5>
+                <p>Filtra los resultados para devolver un tipo de extensión.</p>
+                <h5>OR / AND</h5>
+                <p>Puedes usarlos para concatenar lo anterior. Un espacio en blanco funciona como un AND (obliga a que se cumplan ambos) y un OR hace que solo se tenga que cumplir uno.</p>
+            </article>
+
+            <article class="card_apartado item_busqueda">
+                <div class="card_header">
+                    <h3>Web Application Firewall</h3>
+                </div>
+                <p class="card_desc">Los WAFs son sistemas de seguridad que filtran, supervisan y bloquean el tráfico HTTP y HTTPS entre una aplicación web e internet.</p>
+                <a href="apuntes_otros/waf.html" class="btn_leer">WAFs</a>
+            </article>
+        </section>
+    </main>
+    <footer></footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

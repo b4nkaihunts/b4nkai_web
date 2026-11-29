@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAFs</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header>
+        <div class="buscador">
+            <input type="text" id="buscador">
+        </div>
+        <a class="home" href="../index.html">Página principal</a>
+    </header>
+    <main>
+        <section class="grid_apartados">
+            
+            <article class="card_apartado item_busqueda">
+                <div class="card_header">
+                    <h3>¿Cómo funciona un WAF?</h3>
+                </div>
+                <p class="card_desc">A diferencia de un firewall normal que protege a nivel de red, un WAF opera en la Capa 7 del modelo OSI, la capa de aplicación.</p>
+                <p>Actúa como un proxy inverso entre los visitantes del sitio web y el servidor.</p>
+            </article>
+
+            <article class="card_apartado item_busqueda">
+                <div class="card_header">
+                    <h3>Cloudflare WAF</h3>
+                </div>
+                <p class="card_desc">Opera aprovechando la red global distribuida de Cloudflare.</p>
+                <p>Cuando un usuario intenta acceder una web con este WAF, la solicitud primero pasa por la red de Cloudflare más cercana a su ubicación geográfica. El WAF analiza cada componente de la petición.</p>
+                <p>Compara el tráfico con firmas de ataque conocidas y reglas actualizadas constantemente. Identifica patrones de ataque nuevos en tiempo real. Detecta comportamientos sospechosos o tráfico automatizado malicioso.</p>
+                <p>Si la solicitud es segura, Cloudflare la reenvía al servidor. Si es maliciosa o sospechosa, el WAF la bloquea, muestra un CAPTCHA o algo parecido, o la filtra antes de que comprometa al servidor.</p>
+            </article>
+
+        </section>
+    </main>
+    <footer></footer>
+
+    <script src="../app.js"></script>
+</body>
+</html>
