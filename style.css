@@ -30,9 +30,34 @@ a{
     font-weight: 400;
 }
 
-.home{
-    margin: 7%;
+/* --- BOTÓN DE VOLVER (Página Principal) --- */
+.home {
+    display: inline-flex;
+    align-items: center;
+    margin: 3% 7%;
+    padding: 10px 20px;
+    color: var(--color_primario);
+    background-color: transparent;
+    border: 2px solid var(--color_primario);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
 }
+
+.home::before {
+    content: "◀ "; /* Añade una flecha automáticamente */
+    margin-right: 8px;
+    font-size: 0.9em;
+}
+
+.home:hover {
+    background-color: var(--color_primario);
+    color: var(--color_fondo);
+    transform: translateX(-5px); /* Se mueve hacia la izquierda al pasar el ratón */
+    box-shadow: 0 4px 15px rgba(122, 182, 190, 0.3);
+}
+
 
 /*index*/
 .opciones{
@@ -88,9 +113,42 @@ a{
     margin: 7%;
 }
 
-.card_apartado{
-    margin: 7%;
+/* Estética de las tarjetas principales */
+.card_apartado {
+    margin: 3% 7%;
+    padding: 25px;
+    background-color: var(--color_buscador); /* Usa el gris oscuro del buscador */
+    border-radius: 12px; /* Bordes suaves */
+    border: 1px solid rgba(122, 182, 190, 0.1); /* Borde súper sutil con tu color primario */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); /* Sombra base */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
+
+/* Efecto al pasar el ratón por encima de las tarjetas */
+.card_apartado:hover {
+    transform: translateY(-5px); /* Se eleva un poco */
+    box-shadow: 0 8px 25px rgba(122, 182, 190, 0.2); /* La sombra adquiere el tono azulado/cyan */
+    border-color: rgba(122, 182, 190, 0.4); /* El borde se ilumina */
+}
+
+/* Para que los botones de "Ver apuntes" queden modernos dentro de las tarjetas */
+.btn_leer {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background-color: var(--color_primario);
+    color: var(--color_fondo);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn_leer:hover {
+    background-color: var(--color_texto);
+    transform: scale(1.05); /* Crece un pelín al pulsar */
+}
+
 
 .p1{
     color: var(--color_p1);
@@ -119,8 +177,95 @@ a{
 /*b4nkai*/
 .descripcion{
     margin: 5%;
+    max-width: 60%;
 }
 
 .librerias{
     margin: 7%;
+}
+
+/* --- MENÚ LATERAL DESPLEGABLE --- */
+.menu_lateral {
+    position: fixed;
+    top: 20%; /* Altura a la que aparecerá el menú (puedes ajustarlo) */
+    right: -250px; /* Esconde el menú empujándolo 250px hacia la derecha */
+    display: flex;
+    align-items: flex-start;
+    transition: right 0.4s ease-in-out; /* Esta es la magia de la animación */
+    z-index: 1000; /* Asegura que el menú esté siempre por encima del texto */
+}
+
+/* Efecto al pasar el ratón */
+.menu_lateral:hover {
+    right: 0; /* Al pasar el ratón, el menú vuelve a la posición 0 (visible) */
+}
+
+/* La pestaña que asoma (Menú ◀) */
+.menu_icono {
+    background-color: var(--color_primario);
+    color: var(--color_fondo);
+    padding: 15px 10px;
+    border-radius: 10px 0 0 10px; /* Bordes redondeados solo a la izquierda */
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: -3px 0 10px rgba(0,0,0,0.3);
+}
+
+/* El bloque de fondo que contiene los enlaces */
+.menu_enlaces {
+    background-color: var(--color_buscador);
+    width: 250px; /* Mismo ancho que los píxeles que hemos escondido arriba */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espacio entre los enlaces */
+    box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+    border-radius: 0 0 0 10px;
+}
+
+/* Estilo de los enlaces individuales */
+.menu_enlaces a {
+    color: var(--color_texto);
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Efecto al pasar el ratón por los enlaces */
+.menu_enlaces a:hover {
+    background-color: var(--color_primario);
+    color: var(--color_fondo);
+}
+
+/* --- PÁGINA PRINCIPAL / PRESENTACIÓN --- */
+.b4nkai {
+    background-color: var(--color_buscador);
+    padding: 40px;
+    border-radius: 12px;
+    border-left: 5px solid var(--color_primario); /* Línea de acento a la izquierda */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    margin-top: 5%;
+}
+
+.b4nkai h2 {
+    color: var(--color_primario);
+    font-size: 2rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(122, 182, 190, 0.2);
+    padding-bottom: 10px;
+}
+
+.b4nkai p {
+    color: var(--color_texto);
+    font-size: 1.15rem;
+    line-height: 1.8; /* Más espacio entre líneas para que sea fácil de leer */
+    opacity: 0.9;
+    margin-bottom: 25px;
+}
+
+.b4nkai p:last-child {
+    margin-bottom: 0;
 }
