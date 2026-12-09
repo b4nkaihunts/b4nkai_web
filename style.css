@@ -1,251 +1,276 @@
-:root{
-    --color_primario: #7ab6be;
-    --color_fondo: #1a1a19;
-    --color_fondo_imagen: 46,50,94;
-    --color_texto: #f8fafc;
-    --color_buscador: #31312d;
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap');
 
-    --color_p1: #ff2418;
+/* ==========================================================================
+   1. VARIABLES Y PALETA DE COLORES (Estética Shinigami)
+   ========================================================================== */
+:root {
+    --color_primario: #ff003c; /* Rojo Bankai vibrante */
+    --color_fondo: #050505;    /* Negro tinta profundo */
+    --color_texto: #ededed;    /* Blanco papel ligeramente suavizado */
+    --color_buscador: #111111; /* Gris carbón casi negro para los paneles */
+
+    --color_p1: #ff003c;
     --color_p2: #FF803B;
     --color_p3: #FAA639;
     --color_p4: #4adf45;
     --color_p5: #6143f8;
-
 }
 
-*{
+/* ==========================================================================
+   2. REGLAS GENERALES
+   ========================================================================== */
+* {
     box-sizing: border-box;
 }
 
-body{
+body {
     font-family: "Roboto", sans-serif;
     font-optical-sizing: auto;
-    color: var(--color_primario);
+    color: var(--color_texto);
     line-height: 1.5;
     background-color: var(--color_fondo);
 }
 
-a{
+h1, h2, h3 {
+    font-family: "Oswald", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+}
+
+
+a {
     color: var(--color_primario);
     font-weight: 400;
 }
 
-/* --- BOTÓN DE VOLVER (Página Principal) --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.links {
+    margin: 10%;
+}
+
+.footer_leyenda {
+    margin: 3%;
+}
+
+/* ==========================================================================
+   3. CLASES DE TEXTO Y ETIQUETAS (Severidades)
+   ========================================================================== */
+.p1 { color: var(--color_p1); }
+.p2 { color: var(--color_p2); }
+.p3 { color: var(--color_p3); }
+.p4 { color: var(--color_p4); }
+.p5 { color: var(--color_p5); }
+
+
+/* ==========================================================================
+   4. COMPONENTES Y BOTONES
+   ========================================================================== */
+
+/* Botón de volver atrás (Página Principal) */
 .home {
     display: inline-flex;
     align-items: center;
     margin: 3% 7%;
     padding: 10px 20px;
-    color: var(--color_primario);
-    background-color: transparent;
-    border: 2px solid var(--color_primario);
-    border-radius: 8px;
+    color: var(--color_texto);
+    background-color: var(--color_buscador);
+    border: 1px solid var(--color_primario);
+    border-radius: 0;
     text-decoration: none;
     font-weight: bold;
-    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s ease;
 }
 
 .home::before {
-    content: "◀ "; /* Añade una flecha automáticamente */
+    content: "◀ ";
     margin-right: 8px;
     font-size: 0.9em;
+    color: var(--color_primario);
+    transition: color 0.2s ease;
 }
 
 .home:hover {
     background-color: var(--color_primario);
     color: var(--color_fondo);
-    transform: translateX(-5px); /* Se mueve hacia la izquierda al pasar el ratón */
-    box-shadow: 0 4px 15px rgba(122, 182, 190, 0.3);
+    transform: translate(-4px, -4px);
+    box-shadow: 4px 4px 0px var(--color_texto);
+}
+
+.home:hover::before {
+    color: var(--color_fondo);
+}
+
+/* Botones de leer dentro de las tarjetas */
+.btn_leer {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background-color: transparent;
+    color: var(--color_texto);
+    border: 2px solid var(--color_primario);
+    text-decoration: none;
+    border-radius: 0;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s ease;
+}
+
+.btn_leer:hover {
+    background-color: var(--color_primario);
+    color: var(--color_fondo);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0px var(--color_texto);
 }
 
 
-/*index*/
-.opciones{
-    font-size: 0;
-}
-
-.op{
-    width: 31%;
-    margin: 10%;
-    font-size: 1rem;
-}
-
-.container{
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.links{
-    margin: 10%;
-}
-
-
-/*b4kai*/
-/*.fondo_b4nkai{
-    background-image: linear-gradient(rgba(var(--color_fondo_imagen),0.95), rgba(var(--color_fondo_imagen),0.95)), url('img/ShinjiHirako.jpeg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
-    min-height: 100vh;
-}*/
-
-/* Buscador y Apartados Principales */
-.buscador{
+/* ==========================================================================
+   5. BUSCADOR
+   ========================================================================== */
+.buscador {
     display: flex;
     justify-content: center;
     margin-bottom: 1%;
     margin-top: 3%;
 }
 
-#buscador{
+#buscador {
     width: 20%;
     padding: 0.7%;
     font-size: 1.2rem;
-    border-radius: 30px;
-    border: 30px;
+    border-radius: 0; 
+    border: 1px solid #333;
     outline: none;
     background-color: var(--color_buscador);
-    color: var(--color_primario);
+    color: var(--color_texto); 
+    box-shadow: 4px 4px 0px rgba(255, 255, 255, 0.05); 
+    transition: all 0.2s ease;
 }
 
-.grid_apartados{
+#buscador:focus {
+    border-color: var(--color_primario);
+    box-shadow: 4px 4px 0px var(--color_primario); 
+}
+
+
+/* ==========================================================================
+   6. TARJETAS DE APUNTES (Viñetas de contenido)
+   ========================================================================== */
+.grid_apartados {
     margin: 7%;
 }
 
-/* Estética de las tarjetas principales */
 .card_apartado {
     margin: 3% 7%;
     padding: 25px;
-    background-color: var(--color_buscador); /* Usa el gris oscuro del buscador */
-    border-radius: 12px; /* Bordes suaves */
-    border: 1px solid rgba(122, 182, 190, 0.1); /* Borde súper sutil con tu color primario */
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); /* Sombra base */
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    background-color: var(--color_buscador);
+    border-radius: 0; 
+    border: 1px solid #333; 
+    box-shadow: 6px 6px 0px rgba(255, 255, 255, 0.05); 
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-/* Efecto al pasar el ratón por encima de las tarjetas */
 .card_apartado:hover {
-    transform: translateY(-5px); /* Se eleva un poco */
-    box-shadow: 0 8px 25px rgba(122, 182, 190, 0.2); /* La sombra adquiere el tono azulado/cyan */
-    border-color: rgba(122, 182, 190, 0.4); /* El borde se ilumina */
+    transform: translate(-4px, -4px); 
+    box-shadow: 10px 10px 0px var(--color_primario); 
+    border-color: var(--color_primario);
 }
 
-/* Para que los botones de "Ver apuntes" queden modernos dentro de las tarjetas */
-.btn_leer {
-    display: inline-block;
-    margin-top: 15px;
-    padding: 10px 18px;
+
+/* ==========================================================================
+   7. MENÚ LATERAL DESPLEGABLE
+   ========================================================================== */
+.menu_lateral {
+    position: fixed;
+    top: 20%;
+    right: -250px;
+    display: flex;
+    align-items: flex-start;
+    transition: right 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 1000;
+}
+
+.menu_lateral:hover {
+    right: 0;
+}
+
+.menu_icono {
     background-color: var(--color_primario);
     color: var(--color_fondo);
+    padding: 15px 12px;
+    border-radius: 0;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: -4px 4px 0px rgba(255, 255, 255, 0.1);
+}
+
+.menu_enlaces {
+    background-color: var(--color_buscador);
+    width: 250px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid #333;
+    border-right: none;
+    border-radius: 0;
+    box-shadow: -6px 6px 0px rgba(0, 0, 0, 0.8);
+}
+
+.menu_enlaces a {
+    color: var(--color_texto);
     text-decoration: none;
-    border-radius: 8px;
+    font-size: 1.05rem;
     font-weight: bold;
-    transition: background-color 0.2s ease, transform 0.1s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 10px 12px;
+    border-left: 3px solid transparent;
+    border-radius: 0;
+    transition: all 0.2s ease;
 }
 
-.btn_leer:hover {
-    background-color: var(--color_texto);
-    transform: scale(1.05); /* Crece un pelín al pulsar */
+.menu_enlaces a:hover {
+    background-color: var(--color_fondo);
+    color: var(--color_primario);
+    border-left: 3px solid var(--color_primario);
+    padding-left: 18px;
 }
 
 
-.p1{
-    color: var(--color_p1);
+/* ==========================================================================
+   8. PÁGINA PRINCIPAL Y PRESENTACIÓN
+   ========================================================================== */
+.opciones {
+    font-size: 0;
 }
 
-.p2{
-    color: var(--color_p2);
+.op {
+    width: 31%;
+    margin: 10%;
+    font-size: 1rem;
 }
 
-.p3{
-    color: var(--color_p3);
-}
-
-.p4{
-    color: var(--color_p4);
-}
-
-.p5{
-    color: var(--color_p5);
-}
-
-.footer_leyenda{
-    margin: 3%;
-}
-
-/*b4nkai*/
-.descripcion{
+.descripcion {
     margin: 5%;
     max-width: 60%;
 }
 
-.librerias{
-    margin: 7%;
-}
-
-/* --- MENÚ LATERAL DESPLEGABLE --- */
-.menu_lateral {
-    position: fixed;
-    top: 20%; /* Altura a la que aparecerá el menú (puedes ajustarlo) */
-    right: -250px; /* Esconde el menú empujándolo 250px hacia la derecha */
-    display: flex;
-    align-items: flex-start;
-    transition: right 0.4s ease-in-out; /* Esta es la magia de la animación */
-    z-index: 1000; /* Asegura que el menú esté siempre por encima del texto */
-}
-
-/* Efecto al pasar el ratón */
-.menu_lateral:hover {
-    right: 0; /* Al pasar el ratón, el menú vuelve a la posición 0 (visible) */
-}
-
-/* La pestaña que asoma (Menú ◀) */
-.menu_icono {
-    background-color: var(--color_primario);
-    color: var(--color_fondo);
-    padding: 15px 10px;
-    border-radius: 10px 0 0 10px; /* Bordes redondeados solo a la izquierda */
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: -3px 0 10px rgba(0,0,0,0.3);
-}
-
-/* El bloque de fondo que contiene los enlaces */
-.menu_enlaces {
-    background-color: var(--color_buscador);
-    width: 250px; /* Mismo ancho que los píxeles que hemos escondido arriba */
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px; /* Espacio entre los enlaces */
-    box-shadow: -5px 0 15px rgba(0,0,0,0.5);
-    border-radius: 0 0 0 10px;
-}
-
-/* Estilo de los enlaces individuales */
-.menu_enlaces a {
-    color: var(--color_texto);
-    text-decoration: none;
-    font-size: 1.1rem;
-    padding: 10px;
-    border-radius: 6px;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-/* Efecto al pasar el ratón por los enlaces */
-.menu_enlaces a:hover {
-    background-color: var(--color_primario);
-    color: var(--color_fondo);
-}
-
-/* --- PÁGINA PRINCIPAL / PRESENTACIÓN --- */
 .b4nkai {
     background-color: var(--color_buscador);
     padding: 40px;
-    border-radius: 12px;
-    border-left: 5px solid var(--color_primario); /* Línea de acento a la izquierda */
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    border-radius: 0; 
+    border: 1px solid #333; 
+    box-shadow: 8px 8px 0px rgba(255, 255, 255, 0.05); 
     margin-top: 5%;
 }
 
@@ -254,18 +279,189 @@ a{
     font-size: 2rem;
     margin-top: 0;
     margin-bottom: 15px;
-    border-bottom: 1px solid rgba(122, 182, 190, 0.2);
+    border-bottom: 1px solid rgba(255, 0, 60, 0.2); /* Ajustado a rojo transparente */
     padding-bottom: 10px;
 }
 
 .b4nkai p {
     color: var(--color_texto);
     font-size: 1.15rem;
-    line-height: 1.8; /* Más espacio entre líneas para que sea fácil de leer */
+    line-height: 1.8; 
     opacity: 0.9;
     margin-bottom: 25px;
 }
 
 .b4nkai p:last-child {
     margin-bottom: 0;
+}
+
+.librerias {
+    margin: 7%;
+}
+/* ==========================================================================
+   9. PÁGINA DE LINKS / PERFILES
+   ========================================================================== */
+.links_contenedor {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.links_contenedor h1 {
+    color: var(--color_primario);
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+.lista_links {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tarjeta_link {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color_buscador);
+    border: 1px solid #333;
+    border-radius: 0;
+    padding: 22px 30px;
+    text-decoration: none;
+    box-shadow: 6px 6px 0px rgba(255, 255, 255, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tarjeta_link h2 {
+    color: var(--color_texto);
+    font-size: 1.4rem;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: color 0.2s ease;
+}
+
+.tarjeta_link:hover {
+    transform: translate(-4px, -4px);
+    border-color: var(--color_primario);
+    box-shadow: 8px 8px 0px var(--color_primario);
+}
+
+.tarjeta_link:hover h2 {
+    color: var(--color_primario);
+}
+
+/* Estado bloqueado para Bugcrowd */
+.link_proximamente {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.link_proximamente span {
+    color: var(--color_primario);
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 6px;
+}
+
+.link_proximamente:hover {
+    transform: none;
+    border-color: #333;
+    box-shadow: 6px 6px 0px rgba(255, 255, 255, 0.05);
+}
+
+.link_proximamente:hover h2 {
+    color: var(--color_texto);
+}
+
+/* Centra el botón de volver debajo de los enlaces */
+.links_contenedor .home {
+    margin: 45px 0 0 0;
+}
+
+/* ==========================================================================
+   10. ADAPTACIÓN A MÓVIL (Responsive)
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* Deja aire arriba para que la pestaña del menú no tape el contenido */
+    body {
+        padding-top: 55px;
+    }
+
+    /* La presentación ocupa todo el ancho en lugar de quedarse al 60% */
+    .descripcion {
+        max-width: 100%;
+        margin: 4%;
+    }
+
+    .b4nkai {
+        padding: 25px 20px;
+        margin-top: 0;
+        box-shadow: 5px 5px 0px rgba(255, 255, 255, 0.05);
+    }
+
+    .b4nkai h2 {
+        font-size: 1.6rem;
+    }
+
+    .b4nkai p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    /* Buscador ancho y cómodo para escribir con el pulgar */
+    .buscador {
+        margin: 5% 4%;
+    }
+
+    #buscador {
+        width: 100%;
+        padding: 12px 15px;
+        font-size: 1rem;
+    }
+
+    /* Tarjetas y márgenes más aprovechados */
+    .grid_apartados {
+        margin: 4%;
+    }
+
+    .card_apartado {
+        margin: 5% 4%;
+        padding: 20px;
+    }
+
+    /* Botón de volver más compacto */
+    .home {
+        margin: 5% 4%;
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+
+    /* Menú lateral pegado arriba para no estorbar la lectura */
+    .menu_lateral {
+        top: 12px;
+        right: -220px;
+    }
+
+    .menu_icono {
+        padding: 10px 10px;
+        font-size: 0.85rem;
+    }
+
+    .menu_enlaces {
+        width: 220px;
+        padding: 15px;
+    }
 }
