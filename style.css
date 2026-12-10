@@ -31,6 +31,12 @@ body {
     background-color: var(--color_fondo);
 }
 
+::selection {
+    background-color: var(--color_texto);
+    color: var(--color_fondo);
+}
+
+
 h1, h2, h3 {
     font-family: "Oswald", sans-serif;
     text-transform: uppercase;
@@ -89,7 +95,7 @@ a {
 }
 
 .home::before {
-    content: "◀ ";
+    content: "\25C0\FE0E ";
     margin-right: 8px;
     font-size: 0.9em;
     color: var(--color_primario);
@@ -395,12 +401,10 @@ a {
    10. ADAPTACIÓN A MÓVIL (Responsive)
    ========================================================================== */
 @media (max-width: 768px) {
-    /* Deja aire arriba para que la pestaña del menú no tape el contenido */
     body {
         padding-top: 55px;
     }
 
-    /* La presentación ocupa todo el ancho en lugar de quedarse al 60% */
     .descripcion {
         max-width: 100%;
         margin: 4%;
@@ -416,12 +420,13 @@ a {
         font-size: 1.6rem;
     }
 
+    /* Justificamos solo los párrafos en móvil */
     .b4nkai p {
         font-size: 1rem;
         line-height: 1.6;
+        text-align: justify;
     }
 
-    /* Buscador ancho y cómodo para escribir con el pulgar */
     .buscador {
         margin: 5% 4%;
     }
@@ -432,7 +437,6 @@ a {
         font-size: 1rem;
     }
 
-    /* Tarjetas y márgenes más aprovechados */
     .grid_apartados {
         margin: 4%;
     }
@@ -442,17 +446,21 @@ a {
         padding: 20px;
     }
 
-    /* Botón de volver más compacto */
     .home {
         margin: 5% 4%;
         padding: 10px 16px;
         font-size: 0.9rem;
     }
 
-    /* Menú lateral pegado arriba para no estorbar la lectura */
+    /* Menú lateral pegado arriba */
     .menu_lateral {
         top: 12px;
         right: -220px;
+    }
+
+    /* Ocultamos el menú al hacer hover o clic en móvil usando la clase que da el JS */
+    .menu_lateral.activo {
+        right: 0;
     }
 
     .menu_icono {
@@ -464,4 +472,5 @@ a {
         width: 220px;
         padding: 15px;
     }
+    
 }

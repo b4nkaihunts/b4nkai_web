@@ -17,3 +17,22 @@ if (buscador) {
         });
     });
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+    const menu = document.querySelector('.menu_lateral');
+    const icono = document.querySelector('.menu_icono');
+
+    if (menu && icono) {
+        // 1. Alternar (abrir/cerrar) al tocar la pestaña
+        icono.addEventListener('click', () => {
+            menu.classList.toggle('activo');
+        });
+
+        // 2. Cerrar automáticamente si tocas en cualquier otro sitio fuera del menú
+        document.addEventListener('click', (evento) => {
+            if (!menu.contains(evento.target)) {
+                menu.classList.remove('activo');
+            }
+        });
+    }
+});
